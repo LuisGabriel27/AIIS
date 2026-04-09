@@ -57,6 +57,11 @@ if (empty($code)) {
     redirect($buildLoginUrl($intendedRole, 'oauth_failed'));
 }
 
+if (!isGoogleOAuthAvailable()) {
+    error_log('Google OAuth unavailable: missing vendor dependencies.');
+    redirect($buildLoginUrl($intendedRole, 'oauth_failed'));
+}
+
 try {
     $client = getGoogleClient();
     $token = $client->fetchAccessTokenWithAuthCode($code);

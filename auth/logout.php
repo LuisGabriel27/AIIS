@@ -11,9 +11,10 @@ require_once __DIR__ . '/../includes/helpers.php';
 if (!empty($_SESSION['google_access_token'])) {
     try {
         require_once __DIR__ . '/../config/google.php';
-        $client = getGoogleClient();
-        $client->setAccessToken($_SESSION['google_access_token']);
-        $client->revokeToken();
+        if ($client = getGoogleClient()) {
+            $client->setAccessToken($_SESSION['google_access_token']);
+            $client->revokeToken();
+        }
     } catch (Exception $e) {
         error_log('Google token revoke failed: ' . $e->getMessage());
     }

@@ -5,10 +5,23 @@
  */
 
 require_once __DIR__ . '/config.php';
-require_once __DIR__ . '/../vendor/autoload.php';
 
-function getGoogleClient(): Google_Client
+$googleAutoload = __DIR__ . '/../vendor/autoload.php';
+if (is_readable($googleAutoload)) {
+    require_once $googleAutoload;
+}
+
+function isGoogleOAuthAvailable(): bool
 {
+    return class_exists('Google_Client');
+}
+
+function getGoogleClient()
+{
+    if (!isGoogleOAuthAvailable()) {
+        return null;
+    }
+
     $client = new Google_Client();
     $client->setClientId(GOOGLE_CLIENT_ID);
     $client->setClientSecret(GOOGLE_CLIENT_SECRET);
